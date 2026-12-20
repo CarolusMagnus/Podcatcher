@@ -62,7 +62,14 @@ ApplicationWindow
         id: player
     }
 
-
+    Connections {
+        target: ui
+        onPlayFileWithInternalPlayer: {
+            player.playFile(fileName);
+            if (!pageStack.find(function(page) { return page === player; }))
+                pageStack.push(player);
+        }
+    }
 }
 
 

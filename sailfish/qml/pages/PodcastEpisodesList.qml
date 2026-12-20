@@ -580,17 +580,4 @@ Item {
         }
     }
 
-    Connections{
-        target: ui
-
-        onPlayFileWithInternalPlayer:{
-            player.playFile(fileName);
-            //player.pause();
-            function isPlayer(x){return x==player;};
-            if (!pageStack.find(isPlayer))
-                pageStack.push(player);
-        }
-
-    }
-
 }

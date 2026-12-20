@@ -372,6 +372,20 @@ Page {
         audioPlayer.pause();
     }
 
+    // Let the media backend finish stopping before starting the next file.
+    Timer {
+        id: endOfMediumTimer
+        interval: 0
+        repeat: false
+        property string finishedSource
+
+        onTriggered: {
+            if (audioPlayer.source.toString() === finishedSource
+                    && audioPlayer.playbackState === Audio.StoppedState)
+                appWindow.endOfMedium(finishedSource);
+        }
+    }
+
     Audio {
         id: audioPlayer
 
@@ -394,8 +408,10 @@ Page {
         onStopped: {
             mpris.playbackStatus = Mpris.Stopped
 
-            if (previouslyPlayed){
-                appWindow.endOfMedium(source);
+            if (previouslyPlayed && !streaming) {
+                previouslyPlayed = false;
+                endOfMediumTimer.finishedSource = source.toString();
+                endOfMediumTimer.restart();
             }
 
             /*
