@@ -354,8 +354,28 @@
 <context>
     <name>PodcastEpisode</name>
     <message>
-        <location filename="../src/podcastepisode.cpp" line="254"/>
+        <location filename="../src/podcastepisode.cpp" line="263"/>
         <source>SD card not available! Make sure SD card is mounted and decrypted!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/podcastepisode.cpp" line="265"/>
+        <source>Cannot create download directory %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/podcastepisode.cpp" line="328"/>
+        <source>Too many redirects while downloading the episode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/podcastepisode.cpp" line="337"/>
+        <source>Server returned a web page instead of an audio file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/podcastepisode.cpp" line="340"/>
+        <source>Downloaded file is empty or incomplete.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

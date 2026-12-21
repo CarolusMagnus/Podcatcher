@@ -343,6 +343,7 @@ HEADERS += \
     src/mediametadataextractor.h \
     src/podcastchannel.h \
     src/podcastchannelsmodel.h \
+    src/episodedownload.h \
     src/podcastepisode.h \
     src/podcastepisodesmodel.h \
     src/podcastepisodesmodelfactory.h \

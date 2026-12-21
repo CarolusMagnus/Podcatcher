@@ -642,9 +642,8 @@ void PodcastManager::onPodcastEpisodeDownloadReady()
         episode->setDownloadManager(m_dlNetworkManager);
         //using same QNAM does not fix problem with hanging downloads
         //episode->setDownloadManager(m_networkManager);
-        episode->downloadEpisode();
-
         m_currentEpisodeDownloads.append(episode);
+        episode->downloadEpisode();
 
     }
 }
@@ -784,6 +783,7 @@ void PodcastManager::onPodcastEpisodeDownloadFailed(PodcastEpisode *episode)
     }
 
 
+    m_currentEpisodeDownloads.removeOne(episode);
     bool otherDownloadfromChannel = false;
 
     for (PodcastEpisode* other : std::as_const(m_currentEpisodeDownloads)) {
@@ -802,10 +802,6 @@ void PodcastManager::onPodcastEpisodeDownloadFailed(PodcastEpisode *episode)
     //    if (m_episodeDownloadQueue.contains(episode)) {
     //        m_episodeDownloadQueue.removeOne(episode);
     //    }
-
-    if (m_currentEpisodeDownloads.contains(episode)){
-        m_currentEpisodeDownloads.removeOne(episode);
-    }
 
     emit downloadingPodcasts(isDownloading());
     //executeNextDownload();

@@ -132,6 +132,8 @@ private slots:
     void onMetaDataChanged();
 
 private:
+    void startDownloadRequest(QUrl downloadUrl);
+    int m_downloadRedirects = 0;
     bool isValidAudiofile(QNetworkReply *reply) const;
     QString getDownloadDir();
     QString getSDPath();
@@ -164,7 +166,7 @@ private:
     QNetworkAccessManager *m_streamResolverManager{};
     int m_streamResolverTries{};
 
-    QFile* m_downloadFile;
+    class EpisodeDownload *m_downloadFile;
     QString m_errorMessage;
 
    MGConfItem *m_saveOnSDCOnf;

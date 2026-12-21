@@ -27,7 +27,9 @@
 #include "podcastepisode.h"
 #include "podcastmanager.h"
 
-#include <unistd.h>
+#include "episodedownload.h"
+
+static constexpr int MaxEpisodeRedirects = 5;
 
 PodcastEpisode::PodcastEpisode(QObject *parent) :
     QObject(parent)
@@ -223,7 +225,13 @@ PodcastChannel *PodcastEpisode::channel()
 
 void PodcastEpisode::downloadEpisode()
 {
-    qDebug() << "Downloading podcast:" << m_downloadLink;
+    m_downloadRedirects = 0;
+    startDownloadRequest(QUrl(m_downloadLink));
+}
+
+void PodcastEpisode::startDownloadRequest(QUrl downloadUrl)
+{
+    qDebug() << "Downloading podcast:" << downloadUrl;
     qDebug() << "CurrentThread" << QThread::currentThread();
     qDebug() << "Episode Thread" << this->thread();
     if (m_dlNetworkManager == nullptr) {
@@ -233,7 +241,6 @@ void PodcastEpisode::downloadEpisode()
 
     qDebug() << "QNAM accessible: "<< m_dlNetworkManager->Accessible;
 
-    QUrl downloadUrl(m_downloadLink);
     if (!downloadUrl.isValid()) {
         qWarning() << "Provided podcast download URL is not valid.";
         return;
@@ -250,38 +257,26 @@ void PodcastEpisode::downloadEpisode()
     request.setRawHeader("User-Agent", "Podcatcher Podcast client");
     //request.setRawHeader( "Accept" , "*/*" );
 
-    m_currentDownload = m_dlNetworkManager->get(request);
-
-    QString downloadPath;
-    downloadPath = getDownloadDir();
-
-    if (downloadPath.isNull()){
+    m_errorMessage.clear();
+    const QString path = getDownloadDir();
+    if (path.isEmpty()) {
         m_errorMessage = tr("SD card not available! Make sure SD card is mounted and decrypted!");
-        emit podcastEpisodeDownloadFailed(this);
-        m_currentDownload->abort();
-        m_currentDownload->deleteLater();
+    } else if (!QDir().mkpath(path)) {
+        m_errorMessage = tr("Cannot create download directory %1").arg(path);
+    } else {
+        m_downloadFile = new EpisodeDownload(QDir(path), downloadUrl.fileName(), this);
+        if (!m_downloadFile->open(QIODevice::WriteOnly))
+            m_errorMessage = m_downloadFile->errorString();
     }
 
-    QDir dirpath(downloadPath);
-    if (!dirpath.exists()) {
-        dirpath.mkpath(downloadPath);
-    }
-
-    qDebug() << "Saving download at " << downloadPath;
-
-    QString path =  m_currentDownload->url().path();
-    QString filename = QFileInfo(path).fileName();
-
-    if(m_downloadFile){
-        qWarning() << "Download file exists! Closing it.";
-        m_downloadFile->close();
-        m_downloadFile->deleteLater();
+    if (!m_errorMessage.isEmpty()) {
+        delete m_downloadFile;
         m_downloadFile = nullptr;
+        emit podcastEpisodeDownloadFailed(this);
+        return;
     }
 
-    m_downloadFile = new QFile(downloadPath + filename);
-    m_downloadFile->open(QIODevice::WriteOnly);
-
+    m_currentDownload = m_dlNetworkManager->get(request);
     connect(m_currentDownload, SIGNAL(finished()),
             this, SLOT(onPodcastEpisodeDownloadCompleted()));
     connect(m_currentDownload, SIGNAL(downloadProgress(qint64,qint64)),
@@ -307,55 +302,54 @@ void PodcastEpisode::onDownloadProgress(qint64 bytesReceived, qint64 bytesTotal)
 
 void PodcastEpisode::onDownloadReadyRead()
 {
-    if (m_downloadFile){
-        qint64 written = m_downloadFile->write(m_currentDownload->readAll());
-
-        if (written == -1){
-            m_errorMessage = m_downloadFile->errorString();
-            m_currentDownload->abort();
-            emit podcastEpisodeDownloadFailed(this);
-        }
-
+    if (!m_downloadFile->appendData(m_currentDownload->readAll())) {
+        m_errorMessage = m_downloadFile->errorString();
+        // abort() emits finished(), which handles cleanup and reports the error once.
+        m_currentDownload->abort();
     }
-    //qDebug() << "Write received bytes.";
 }
 
 void PodcastEpisode::onPodcastEpisodeDownloadCompleted()
 {
-    auto *reply = qobject_cast<QNetworkReply *>(sender());
+    auto *reply = m_currentDownload;
+    m_currentDownload = nullptr;
+    reply->deleteLater();
+    auto *file = m_downloadFile;
+    m_downloadFile = nullptr;
 
-    QString redirectedUrl = PodcastManager::redirectedRequest(reply);
-    if (!redirectedUrl.isEmpty()) {
-        qDebug() << "We have been redirected from "<<m_downloadLink <<" to " << redirectedUrl;
-        m_downloadLink = redirectedUrl;
-        reply->deleteLater();
-        downloadEpisode();
-        return;
+    const QString redirectedUrl = PodcastManager::redirectedRequest(reply);
+    if (m_errorMessage.isEmpty() && !redirectedUrl.isEmpty()) {
+        if (m_downloadRedirects < MaxEpisodeRedirects) {
+            ++m_downloadRedirects;
+            delete file;
+            startDownloadRequest(QUrl(redirectedUrl));
+            return;
+        }
+        m_errorMessage = tr("Too many redirects while downloading the episode.");
     }
 
-    // TODO: Proper way of handling downloads that are not audio or video formats.
+    if (m_errorMessage.isEmpty()) {
+        const QString contentType = reply->header(QNetworkRequest::ContentTypeHeader)
+                .toString().section(';', 0, 0).trimmed().toLower();
+        if (reply->error() != QNetworkReply::NoError) {
+            m_errorMessage = reply->errorString();
+        } else if (contentType == "text/html" || contentType == "application/xhtml+xml") {
+            m_errorMessage = tr("Server returned a web page instead of an audio file.");
+        } else if (!file->appendData(reply->readAll()) || !file->finish()) {
+            m_errorMessage = file->error() == QFileDevice::NoError
+                    ? tr("Downloaded file is empty or incomplete.") : file->errorString();
+        }
+    }
 
-    if (reply->error() != QNetworkReply::NoError) {
-        qDebug() << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute);
-        qWarning() << "Download of podcast was not succesfull: " << reply->errorString();
-        m_errorMessage = reply->errorString();
-        reply->deleteLater();
+    if (!m_errorMessage.isEmpty()) {
+        delete file;
         emit podcastEpisodeDownloadFailed(this);
         return;
     }
 
-    m_downloadFile->write(reply->readAll());
-    m_downloadFile->close();
-
-    QFileInfo fileInfo(*m_downloadFile);
-    m_playFilename = fileInfo.absoluteFilePath();
-
-    qDebug() << "Podcast downloaded: " << m_playFilename;
-
+    m_playFilename = file->fileName();
+    delete file;
     emit podcastEpisodeDownloaded(this);
-    reply->deleteLater();
-    m_downloadFile->deleteLater();
-    m_downloadFile = nullptr;
 }
 
 void PodcastEpisode::setDownloadManager(QNetworkAccessManager *qnam)
@@ -407,18 +401,11 @@ void PodcastEpisode::cancelCurrentDownload()
 
         setHasBeenCanceled(true);
 
-        // Abort current download.
-        disconnect(m_currentDownload, SIGNAL(finished()),
-                   this, SLOT(onPodcastEpisodeDownloadCompleted()));
-        disconnect(m_currentDownload, SIGNAL(downloadProgress(qint64,qint64)),
-                   this, SLOT(onDownloadProgress(qint64, qint64)));
+        m_currentDownload->disconnect(this);
         m_currentDownload->abort();
-
-    }
-
-    if (m_downloadFile){
-        m_downloadFile->close();
-        m_downloadFile->deleteLater();
+        m_currentDownload->deleteLater();
+        m_currentDownload = nullptr;
+        delete m_downloadFile;
         m_downloadFile = nullptr;
     }
 }
@@ -536,19 +523,13 @@ void PodcastEpisode::onAudioUrlMetadataChanged()
 {
     auto *reply = qobject_cast<QNetworkReply *>(sender());
 
-    if (m_streamResolverTries >= 5) {
-        qDebug() << "Did not find a proper audio URL to stream! Giving up after " << m_streamResolverTries << " tries.";
-        emit streamingUrlResolved("", "");
-        m_streamResolverManager->deleteLater();
-    }
-
     if (isValidAudiofile(reply)) {
         emit streamingUrlResolved(reply->url().toString(), m_title);
         m_streamResolverManager->deleteLater();
     } else {
         QString redirectedUrl = PodcastManager::redirectedRequest(reply);
 
-        if (QUrl(redirectedUrl).isValid()) {
+        if (m_streamResolverTries < MaxEpisodeRedirects && QUrl(redirectedUrl).isValid()) {
             qDebug() << "We have been redirected...";
             QNetworkRequest request;
             request.setUrl(redirectedUrl);
@@ -625,10 +606,9 @@ QString PodcastEpisode::getDownloadDir()
 QString PodcastEpisode::getSDPath()
 {
     QStringList paths;
-    char username[128];
-    getlogin_r(username,128);
-
-    paths << QString("/run/media/%1/").arg(username);
+    const QString username = qgetenv("USER");
+    if (!username.isEmpty())
+        paths << QString("/run/media/%1/").arg(username);
     paths <<  "/media/sdcard/";
 
     QString sd;
