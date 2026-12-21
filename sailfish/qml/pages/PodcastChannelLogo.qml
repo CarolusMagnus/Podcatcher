@@ -20,7 +20,16 @@ import QtQuick 2.0
 
 Image {
     property string channelLogo
-    source: (channelLogo.length == 0 ? "qrc:///gfx/Podcatcher_generic_podcast_cover.png" : channelLogo)
+    property bool useThumbnail: false
+    source: {
+        if (!channelLogo)
+            return "qrc:///gfx/Podcatcher_generic_podcast_cover.png"
+        return useThumbnail ? "image://channelthumbnail/" + channelLogo : channelLogo
+    }
+    asynchronous: useThumbnail
+    fillMode: useThumbnail ? Image.PreserveAspectFit : Image.Stretch
+    horizontalAlignment: useThumbnail ? Image.AlignLeft : Image.AlignHCenter
+    verticalAlignment: Image.AlignVCenter
     smooth: true
     sourceSize.width: width
     sourceSize.height: height

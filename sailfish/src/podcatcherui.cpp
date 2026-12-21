@@ -23,6 +23,7 @@
 
 
 #include "podcatcherui.h"
+#include "channelthumbnailprovider.h"
 #include "podcastepisodesmodel.h"
 #include "podcastepisodesmodelfactory.h"
 #include "podcastglobals.h"
@@ -48,6 +49,7 @@ PodcatcherUI::PodcatcherUI(): m_playingEpisode(nullptr)
     view->rootContext()->setContextProperty("ui", this);
 
     view->engine()->addImageProvider("coverArt", &m_mMDE.imageProvider);
+    view->engine()->addImageProvider("channelthumbnail", new ChannelThumbnailProvider);
 
     view->setSource(SailfishApp::pathTo("qml/Podcatcher.qml"));
 

@@ -37,6 +37,7 @@
 #include <QElapsedTimer>
 
 #include "podcastmanager.h"
+#include "channelthumbnailprovider.h"
 #include "podcastsqlmanager.h"
 #include "podcastrssparser.h"
 #include "podcastrssparser2.h"
@@ -456,6 +457,8 @@ void PodcastManager::onPodcastChannelLogoCompleted() {
 
     if (!channelLogo.save(filename)) {
         qWarning() << "Could not save image: " << filename;
+    } else {
+        ChannelThumbnailProvider::removeThumbnails(filename);
     }
 
     channel->setLogo(QUrl::fromLocalFile(filename).toString());
@@ -995,11 +998,13 @@ void PodcastManager::removePodcastChannel(PodcastChannel& channel)
     // Deleting locally cached channel logo.
 
     QUrl channelLogoUrl(channel.logo());
+    const QString logoPath = channelLogoUrl.isLocalFile() ? channelLogoUrl.toLocalFile() : channel.logo();
     QFile channelLogo(channelLogoUrl.toLocalFile());
     if (!channelLogo.remove()) {
         QFileInfo fi(channelLogo);
         qWarning() << "Could not remove cached logo for channel:" << channel.title() << fi.absoluteFilePath();
     }
+    ChannelThumbnailProvider::removeThumbnails(logoPath);
 
 
     // Finally remove the channel from the model and the cache.

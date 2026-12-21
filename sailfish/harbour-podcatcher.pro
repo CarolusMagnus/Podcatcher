@@ -153,6 +153,7 @@ SOURCES += src/Podcatcher.cpp \
     src/podcastepisode.cpp \
     src/podcastepisodesmodel.cpp \
     src/podcastepisodesmodelfactory.cpp \
+    src/channelthumbnailprovider.cpp \
     src/podcastmanager.cpp \
     #src/podcastplaylist.cpp \
     src/podcastrssparser.cpp \
@@ -348,6 +349,7 @@ HEADERS += \
     src/podcastepisodesmodel.h \
     src/podcastepisodesmodelfactory.h \
     src/podcastglobals.h \
+    src/channelthumbnailprovider.h \
     src/podcastmanager.h \
     #src/podcastplaylist.h \
     src/podcastrssparser.h \
