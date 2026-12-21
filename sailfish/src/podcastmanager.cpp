@@ -598,12 +598,6 @@ void PodcastManager::onPodcastEpisodesParsed()
         PodcastEpisodesModel *episodeModel = m_episodeModelFactory->episodesModel(*channel);  // FIXME: Pass only channel to episodes model - not the DB id.
         episodeModel->addEpisodes(*parsedEpisodes);
 
-
-        qDebug() << "Clearing XML data from channel " << channel->title();
-        channel->xml().clear();
-        channel->xml().squeeze();
-
-
         qDebug() << "Downloading automatically new episodes:" << m_autodownloadOnSettings << " WiFi:" << PodcastManager::isConnectedToWiFi();
 
         // Automatically download new episodes in the channel if
@@ -660,6 +654,7 @@ void PodcastManager::onPodcastEpisodeDownloadReady()
 bool PodcastManager::savePodcastEpisodes(PodcastChannel *channel)
 {
     QByteArray episodeXmlData = channel->xml();
+    channel->setXml(QByteArray());
 
     //    QList<PodcastEpisode *> *parsedEpisodes;
     //    parsedEpisodes = PodcastRSSParser::populateEpisodesFromChannelXML(episodeXmlData);
