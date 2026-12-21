@@ -270,7 +270,7 @@ Page {
                 }
 
                 onAccepted: {
-                    mainPage.addPodcast(podcastUrl.text, "");
+                    mainPage.addPodcast(podcastUrl.text.trim(), "");
                     pageStack.pop(mainPage);
                 }
             }
