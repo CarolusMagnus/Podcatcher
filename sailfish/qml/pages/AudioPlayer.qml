@@ -83,6 +83,8 @@ Page {
     }
 
     onStatusChanged:{
+        if (status === PageStatus.Deactivating)
+            speedOverlay.visible = false
         if(status ===PageStatus.Activating)
             chapterPanel.hide(true);
     }
@@ -92,6 +94,16 @@ Page {
         title: qsTr("Player")
     }
 
+    function setPlaybackSpeed(speed) {
+        if (!audioPlayer.seekable || speed === audioPlayer.playbackRate)
+            return
+
+        audioPlayer.playbackRate = speed
+        // Sailfish GStreamer needs a positioned seek to apply the new rate.
+        // Qt can discard a seek to the exact current position.
+        var pos = audioPlayer.position
+        audioPlayer.seek(pos + 1)
+    }
 
     Column {
         id: buttonGroup
@@ -192,8 +204,22 @@ Page {
                 }
             }
 
-
-
+            IconButton {
+                id: speedBtn
+                Label {
+                    id: speedLabel
+                    anchors.centerIn: parent
+                    text: Number(audioPlayer.playbackRate.toFixed(2)) + "×"
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: speedBtn.highlighted ? Theme.highlightColor : Theme.primaryColor
+                }
+                width: Math.max(Theme.itemSizeSmall, speedLabel.implicitWidth + Theme.paddingSmall)
+                enabled: audioPlayer.seekable
+                onClicked: {
+                    speedSlider.value = audioPlayer.playbackRate
+                    speedOverlay.visible = true
+                }
+            }
 
             IconButton {
                 id:ffBtn
@@ -226,31 +252,68 @@ Page {
 
                 visible: chapterModel.count > 0;
             }
-
-//            IconButton{
-//                id: speedBtn
-//                icon.source: "image://theme/icon-m-timer?" + (pressed
-//                                                               ? Theme.highlightColor
-//                                                               : Theme.primaryColor)
-//                onClicked: {console.log(btnRow.implicitHeight);
-//                    console.log(btnRow.height);
-//                    console.log(buttonGroup.implicitHeight);
-//                     console.log(buttonGroup.height);
-//                    speedMenu.open(btnRow);}
-//            }
         }
-//        ContextMenu{
-//            id:speedMenu
-//            MenuItem{
-//                text: "normal (1)"
-//            }
-//        }
 
         Label {
             id: durationLabel
             text: durationText(audioPlayer.position) + "/" + durationText(audioPlayer.duration);
             font.pixelSize: Theme.fontSizeTiny
             anchors.horizontalCenter: parent.horizontalCenter
+        }
+    }
+
+
+    MouseArea {
+        id: speedOverlay
+        anchors.fill: parent
+        visible: false
+        z: 10
+        onClicked: visible = false
+
+        Rectangle {
+            width: parent.width - 2 * Theme.horizontalPageMargin
+            height: speedSlider.height + speedLimits.height + 2 * Theme.paddingSmall
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: Math.max(Theme.paddingSmall,
+                        buttonGroup.y + btnRow.y - height - Theme.paddingSmall)
+            radius: Theme.paddingMedium
+            color: Theme.overlayBackgroundColor
+
+            Slider {
+                id: speedSlider
+                width: parent.width
+                minimumValue: 0.75
+                maximumValue: 2
+                stepSize: 0.25
+                leftMargin: Theme.horizontalPageMargin
+                rightMargin: Theme.horizontalPageMargin
+                valueText: Number(value.toFixed(2)) + "×"
+                onReleased: playerPage.setPlaybackSpeed(value)
+            }
+
+            Item {
+                id: speedLimits
+                anchors.top: speedSlider.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.margins: Theme.paddingSmall
+                height: slowSpeed.height
+
+                Label {
+                    id: slowSpeed
+                    anchors.left: parent.left
+                    text: "0.75×"
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: Theme.secondaryColor
+                }
+
+                Label {
+                    anchors.right: parent.right
+                    text: "2×"
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                    color: Theme.secondaryColor
+                }
+            }
         }
     }
 
@@ -469,7 +532,14 @@ Page {
         }
 
 
+        onPlaybackRateChanged: {
+            if (!speedSlider.pressed)
+                speedSlider.value = playbackRate
+        }
+
         onSeekableChanged: {
+            if (!seekable)
+                speedOverlay.visible = false
             if (waitForSeeking){
                 console.log("Stop muted playback, since we now know the durations and can seek.")
                 var wasNotPaused = audioPlayer.playbackState !== Audio.PausedState
@@ -498,6 +568,16 @@ Page {
         canGoPrevious: audioPlayer.position !== 0
         canPause: true
         canPlay: true
+
+        minimumRate: 0.75
+        maximumRate: 2
+        rate: audioPlayer.playbackRate
+        onRateRequested: {
+            if (rate === 0)
+                audioPlayer.pause()
+            else if (rate >= minimumRate && rate <= maximumRate)
+                playerPage.setPlaybackSpeed(rate)
+        }
 
         canSeek: false
         hasTrackList: false

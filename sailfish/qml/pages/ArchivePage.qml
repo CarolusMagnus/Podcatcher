@@ -152,11 +152,12 @@ Page {
 
                     PodcastChannelLogo {
                         id: channelLogoId;
+                        useThumbnail: true
                         channelLogo: logo
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
-                        width: parent.height;
-                        height: parent.height;
+                        width: Theme.itemSizeLarge;
+                        height: Theme.itemSizeLarge;
                     }
 
                     Label {
