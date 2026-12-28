@@ -32,6 +32,11 @@ Page {
 
     property var sortByFields: ["dbid","published", "state", "title"]
 
+    PodcastShareAction {
+        id: shareFeed
+        title: qsTr("Share feed link")
+    }
+
     onStatusChanged: {
         console.log("State changed to " + status )
         if (status == PageStatus.Activating){
@@ -173,15 +178,24 @@ Page {
 
             Row{
                 width: parent.width-Theme.horizontalPageMargin
-                height: txURL.height
+                height: Math.max(txURL.height, btnEditFeed.height)
                 x: Theme.horizontalPageMargin
 
                 LinkedLabel{
                     id: txURL
                    // label: qsTr("URL")
                     text: channel.url
-                    width: parent.width-btnEditFeed.width
-                    height: Text.paintedHeight
+                    width: parent.width - btnEditFeed.width - (btnShareFeed.visible ? btnShareFeed.width : 0)
+                    wrapMode: Text.Wrap
+                    height: paintedHeight
+                }
+
+                IconButton {
+                    id: btnShareFeed
+                    icon.source: "image://theme/icon-m-share"
+                    Accessible.name: shareFeed.title
+                    visible: channel && /^https?:\/\/[^\s/@?#\\]+(?:[/?#][^\s]*)?$/i.test(channel.url)
+                    onClicked: shareFeed.share(channel.url, channel.title)
                 }
 
                 IconButton{

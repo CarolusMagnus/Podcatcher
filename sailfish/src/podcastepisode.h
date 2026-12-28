@@ -90,6 +90,9 @@ public:
 
     QString title() const;
     QString downloadLink() const;
+    void setWebsiteUrl(const QString &url);
+    QString websiteUrl() const;
+    QString shareUrl() const;
     QString playFilename() const;
     QString description() const;
     QDateTime pubTime() const;
@@ -144,6 +147,7 @@ private:
     PodcastChannel* m_channel{};
     QString m_title;
     QString m_downloadLink;
+    QString m_websiteUrl;
     QString m_playFilename;
     QString m_description;
     QDateTime m_pubDateTime;

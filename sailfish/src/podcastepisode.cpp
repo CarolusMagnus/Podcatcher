@@ -78,6 +78,31 @@ QString PodcastEpisode::downloadLink() const
     return m_downloadLink;
 }
 
+static bool isShareableUrl(const QString &value)
+{
+    const QUrl url(value, QUrl::StrictMode);
+    return url.isValid() && !url.host().isEmpty() && url.userInfo().isEmpty()
+            && (url.scheme() == "https" || url.scheme() == "http");
+}
+
+void PodcastEpisode::setWebsiteUrl(const QString &url)
+{
+    const QString trimmed = url.trimmed();
+    m_websiteUrl = isShareableUrl(trimmed) ? trimmed : QString();
+}
+
+QString PodcastEpisode::websiteUrl() const
+{
+    return m_websiteUrl;
+}
+
+QString PodcastEpisode::shareUrl() const
+{
+    if (!m_websiteUrl.isEmpty())
+        return m_websiteUrl;
+    return isShareableUrl(m_downloadLink) ? m_downloadLink : QString();
+}
+
 void PodcastEpisode::setDescription(const QString &desc)
 {
     m_description = desc;

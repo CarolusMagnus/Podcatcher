@@ -25,6 +25,7 @@
 
 #include "podcastglobals.h"
 #include "podcastsqlmanager.h"
+#include <QSqlRecord>
 
 
 PodcastSQLManager* PodcastSQLManagerFactory::m_instance = nullptr;
@@ -227,11 +228,12 @@ int PodcastSQLManager::podcastEpisodesToDB(QList<PodcastEpisode *> parsedEpisode
     m_connection.transaction();
 
     foreach(PodcastEpisode* episode, parsedEpisodes) {
-        q.prepare("INSERT INTO episodes (title, channelid, downloadLink, playLocation, description, published, duration, downloadSize, lastPlayed, hasBeenCanceled, finished, playPosition) VALUES "
-                  "(:title, :channelid, :downloadLink, :playLocation, :description, :published, :duration, :downloadSize, :lastPlayed, :hasBeenCanceled, :finished, :playPosition)");
+        q.prepare("INSERT INTO episodes (title, channelid, downloadLink, playLocation, description, published, duration, downloadSize, lastPlayed, hasBeenCanceled, finished, playPosition, websiteUrl) VALUES "
+                  "(:title, :channelid, :downloadLink, :playLocation, :description, :published, :duration, :downloadSize, :lastPlayed, :hasBeenCanceled, :finished, :playPosition, :websiteUrl)");
         q.bindValue(":title", episode->title());
         q.bindValue(":channelid", channel_id);
         q.bindValue(":downloadLink", episode->downloadLink());
+        q.bindValue(":websiteUrl", episode->websiteUrl());
         q.bindValue(":playLocation", episode->playFilename());
         q.bindValue(":description", episode->description());
         q.bindValue(":published", episode->pubTime().toTime_t());  // NOTE: We save the seconds since EPOC for easier handling.
@@ -271,11 +273,12 @@ bool PodcastSQLManager::podcastEpisodeToDB(PodcastEpisode *episode, int channel_
     }
 
     QSqlQuery q(m_connection);
-    q.prepare("INSERT INTO episodes(title, channelid, downloadLink, playLocation, description, published, duration, downloadSize, lastPlayed, hasBeenCanceled, finished, playPosition) VALUES "
-              "(:title, :channelid, :downloadLink, :playLocation, :description, :published, :duration, :downloadSize, :lastPlayed, :hasBeenCanceled, :finished, :playPosition)");
+    q.prepare("INSERT INTO episodes(title, channelid, downloadLink, playLocation, description, published, duration, downloadSize, lastPlayed, hasBeenCanceled, finished, playPosition, websiteUrl) VALUES "
+              "(:title, :channelid, :downloadLink, :playLocation, :description, :published, :duration, :downloadSize, :lastPlayed, :hasBeenCanceled, :finished, :playPosition, :websiteUrl)");
     q.bindValue(":title", episode->title());
     q.bindValue(":channelid", channel_id);
     q.bindValue(":downloadLink", episode->downloadLink());
+    q.bindValue(":websiteUrl", episode->websiteUrl());
     q.bindValue(":playLocation", episode->playFilename());
     q.bindValue(":description", episode->description());
     q.bindValue(":published", episode->pubTime().toTime_t());  // NOTE: We save the seconds since EPOC for easier handling.
@@ -316,7 +319,7 @@ QList<PodcastEpisode *> PodcastSQLManager::episodesInDB(PodcastChannel* channel)
 
     qDebug() << "Returning Podcast episodes from DB for channel:" << channelId;
 
-    q.prepare("SELECT id, title, downloadLink, playLocation, description, published, duration, downloadSize, channelid, lastPlayed, hasBeenCanceled, finished, playPosition "
+    q.prepare("SELECT id, title, downloadLink, playLocation, description, published, duration, downloadSize, channelid, lastPlayed, hasBeenCanceled, finished, playPosition, websiteUrl "
               "FROM episodes WHERE episodes.channelid = :chanId ORDER BY episodes.published DESC");
     q.bindValue(":chanId", channelId);
 
@@ -332,6 +335,7 @@ QList<PodcastEpisode *> PodcastSQLManager::episodesInDB(PodcastChannel* channel)
         episode->setDbId(q.value(0).toInt());
         episode->setTitle(q.value(1).toString());
         episode->setDownloadLink(q.value(2).toString());
+        episode->setWebsiteUrl(q.value(13).toString());
         episode->setPlayFilename(q.value(3).toString());
 //      episode->setDescription(q.value(4).toString());
         episode->setPubTime(QDateTime::fromTime_t(q.value(5).toUInt()));
@@ -416,6 +420,48 @@ bool PodcastSQLManager::updateChannelInDB(PodcastChannel *channel) {
     return true;
 }
 
+void PodcastSQLManager::fillEpisodeWebsites(const QHash<PodcastEpisode *, QString> &updates)
+{
+    if (updates.isEmpty())
+        return;
+
+    QMutexLocker lock(&mutex);
+    if (!m_connection.transaction()) {
+        qWarning() << "Cannot start episode website update:" << m_connection.lastError();
+        return;
+    }
+
+    QSqlQuery query(m_connection);
+    if (!query.prepare("UPDATE episodes SET websiteUrl=:url WHERE id=:id "
+                       "AND (websiteUrl IS NULL OR websiteUrl='')")) {
+        qWarning() << "Cannot prepare episode website update:" << query.lastError();
+        m_connection.rollback();
+        return;
+    }
+
+    QList<PodcastEpisode *> changed;
+    for (auto it = updates.constBegin(); it != updates.constEnd(); ++it) {
+        query.bindValue(":url", it.value());
+        query.bindValue(":id", it.key()->dbid());
+        if (!query.exec()) {
+            qWarning() << "Cannot update episode website:" << query.lastError();
+            m_connection.rollback();
+            return;
+        }
+        if (query.numRowsAffected() == 1)
+            changed.append(it.key());
+    }
+
+    if (!m_connection.commit()) {
+        qWarning() << "Cannot commit episode websites:" << m_connection.lastError();
+        m_connection.rollback();
+        return;
+    }
+
+    for (auto *episode : changed)
+        episode->setWebsiteUrl(updates.value(episode));
+}
+
 void PodcastSQLManager::updatePodcastInDB(PodcastEpisode *episode)
 {
     qDebug() << "Updating episode data to DB";
@@ -432,10 +478,11 @@ void PodcastSQLManager::updatePodcastInDB(PodcastEpisode *episode)
     q.prepare(//"UPDATE episodes SET title=:title, downloadLink=:downloadLink, playLocation=:playLocation, description=:description, "
               "UPDATE episodes SET title=:title, downloadLink=:downloadLink, playLocation=:playLocation,"
               "published=:published, duration=:duration, downloadSize=:downloadSize, lastPlayed=:lastPlayed, hasBeenCanceled=:hasBeenCanceled, "
-              "finished=:finished, playPosition=:playPosition "
+              "finished=:finished, playPosition=:playPosition, websiteUrl=:websiteUrl "
               "WHERE id=:id");
     q.bindValue(":title", episode->title());
     q.bindValue(":downloadLink", episode->downloadLink());
+    q.bindValue(":websiteUrl", episode->websiteUrl());
     q.bindValue(":playLocation", episode->playFilename());
     //q.bindValue(":description", episode->description());
     q.bindValue(":published", episode->pubTime().toTime_t());  // NOTE: We save the seconds since EPOC for easier handling.
@@ -445,7 +492,7 @@ void PodcastSQLManager::updatePodcastInDB(PodcastEpisode *episode)
     q.bindValue(":lastPlayed", episode->lastPlayed().isValid() ? episode->lastPlayed().toTime_t() : 0);  // NOTE: We save the seconds since EPOC for easier handling.
     q.bindValue(":hasBeenCanceled", episode->hasBeenCanceled());
     q.bindValue(":finished", episode->finished());
-    q.bindValue(":playPOsition",episode->playPosition());
+    q.bindValue(":playPosition",episode->playPosition());
 
     if (!q.exec()) {
         qDebug() << "Last query: " << q.lastQuery();
@@ -545,6 +592,7 @@ void PodcastSQLManager::createTables()
                                       "title TEXT, "
                                       "channelid INTEGER, "
                                       "downloadLink TEXT, "
+                                      "websiteUrl TEXT, "
                                       "lastPlayed INTEGER, "
                                       "playLocation TEXT, "
                                       "description TEXT, "
@@ -572,6 +620,11 @@ void PodcastSQLManager::createTables()
 void PodcastSQLManager::checkAndCreateExtendedEpisodeState()
 {
     QSqlQuery q(m_connection);
+
+    if (!m_connection.record("episodes").contains("websiteUrl")
+            && !q.exec("ALTER TABLE episodes ADD COLUMN websiteUrl TEXT")) {
+        qWarning() << "Cannot add episode website URL:" << q.lastError();
+    }
 
     if (!q.exec("SELECT finished FROM episodes")) {
         qDebug() << "SQL: episodes does not contain 'finished'. Adding column.";

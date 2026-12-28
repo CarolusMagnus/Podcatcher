@@ -126,62 +126,67 @@
 <context>
     <name>ChannelDetailsPage</name>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="104"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="37"/>
+        <source>Share feed link</source>
+        <translation>Feed-Link teilen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="109"/>
         <source>Download</source>
         <translation>Download</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="112"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="117"/>
         <source>Auto-download</source>
         <translation>Auto-Download</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="121"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="126"/>
         <source>Sortation</source>
         <translation>Sortierung</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="126"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="131"/>
         <source>Sort by</source>
         <translation>Sortieren nach</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="130"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="135"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="133"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="138"/>
         <source>publication date</source>
         <translation>Veröffentlichungsdatum</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="137"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="142"/>
         <source>state</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="141"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="146"/>
         <source>title</source>
         <translation>Titel</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="152"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="157"/>
         <source>Sort order</source>
         <translation>Reihenfolge</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="156"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="161"/>
         <source>descending</source>
         <translation>absteigend</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="160"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="165"/>
         <source>ascending</source>
         <translation>aufsteigend</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ChannelDetailsPage.qml" line="171"/>
+        <location filename="../qml/pages/ChannelDetailsPage.qml" line="176"/>
         <source>Feed</source>
         <translation>Feed</translation>
     </message>
@@ -197,7 +202,7 @@
 <context>
     <name>EpisodeDescriptionPage</name>
     <message>
-        <location filename="../qml/pages/EpisodeDescriptionPage.qml" line="105"/>
+        <location filename="../qml/pages/EpisodeDescriptionPage.qml" line="118"/>
         <source>Published: </source>
         <translation>Veröffentlicht: </translation>
     </message>
@@ -354,27 +359,27 @@
 <context>
     <name>PodcastEpisode</name>
     <message>
-        <location filename="../src/podcastepisode.cpp" line="263"/>
+        <location filename="../src/podcastepisode.cpp" line="288"/>
         <source>SD card not available! Make sure SD card is mounted and decrypted!</source>
         <translation>SD-Karte nicht verfügbar! Stelle sicher, dass sie eingehängt und entschlüsselt ist.</translation>
     </message>
     <message>
-        <location filename="../src/podcastepisode.cpp" line="265"/>
+        <location filename="../src/podcastepisode.cpp" line="290"/>
         <source>Cannot create download directory %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/podcastepisode.cpp" line="328"/>
+        <location filename="../src/podcastepisode.cpp" line="353"/>
         <source>Too many redirects while downloading the episode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/podcastepisode.cpp" line="337"/>
+        <location filename="../src/podcastepisode.cpp" line="362"/>
         <source>Server returned a web page instead of an audio file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/podcastepisode.cpp" line="340"/>
+        <location filename="../src/podcastepisode.cpp" line="365"/>
         <source>Downloaded file is empty or incomplete.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -423,57 +428,57 @@
 <context>
     <name>PodcastEpisodesList</name>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="60"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="64"/>
         <source>Downloaded %1 of total %2.</source>
         <translation>%1 von %2 heruntergeladen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="110"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="123"/>
         <source>Delete downloaded podcast</source>
         <translation>Heruntergeladenen Podcast löschen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="113"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="126"/>
         <source>Deleting</source>
         <translation>Lösche</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="121"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="134"/>
         <source>Mark as unplayed</source>
         <translation>Als ungespielt markieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="129"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="142"/>
         <source>Mark as finished</source>
         <translation>Als fertig markieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="137"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="150"/>
         <source>Mark as unfinished</source>
         <translation>Als unfertig markieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="145"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="158"/>
         <source>Start streaming the podcast</source>
         <translation>Streame Podcast</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="247"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="260"/>
         <source>Queued</source>
         <translation>In der Warteschlange</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="282"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="295"/>
         <source>Downloading over mobile data</source>
         <translation>Download über Mobilfunknetz</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="371"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="384"/>
         <source>No media</source>
         <translation>Keine Medien</translation>
     </message>
     <message>
-        <location filename="../qml/pages/PodcastEpisodesList.qml" line="571"/>
+        <location filename="../qml/pages/PodcastEpisodesList.qml" line="584"/>
         <source>Unable to stream podcast.</source>
         <translation>Kann Podcast nicht streamen.</translation>
     </message>
@@ -481,17 +486,17 @@
 <context>
     <name>PodcastEpisodesModel</name>
     <message>
-        <location filename="../src/podcastepisodesmodel.cpp" line="81"/>
+        <location filename="../src/podcastepisodesmodel.cpp" line="84"/>
         <source>dd.MM.yyyy</source>
         <translation>dd.MM.yyyy</translation>
     </message>
     <message>
-        <location filename="../src/podcastepisodesmodel.cpp" line="105"/>
+        <location filename="../src/podcastepisodesmodel.cpp" line="108"/>
         <source>Last played: %1</source>
         <translation>Zuletzt gehört: %1</translation>
     </message>
     <message>
-        <location filename="../src/podcastepisodesmodel.cpp" line="105"/>
+        <location filename="../src/podcastepisodesmodel.cpp" line="108"/>
         <source>dd.MM.yyyy hh:mm</source>
         <translation>dd.MM.yyyy hh:mm</translation>
     </message>
@@ -552,6 +557,14 @@
         <location filename="../src/podcastmanager.cpp" line="1299"/>
         <source>Getting subscriptions from gPodder.net...</source>
         <translation>Lade Abonnements von gPodder.net …</translation>
+    </message>
+</context>
+<context>
+    <name>PodcastShareAction</name>
+    <message>
+        <location filename="../qml/pages/PodcastShareAction.qml" line="6"/>
+        <source>Share episode</source>
+        <translation>Episode teilen</translation>
     </message>
 </context>
 <context>

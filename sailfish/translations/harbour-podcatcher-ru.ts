@@ -104,6 +104,10 @@
 <context>
     <name>ChannelDetailsPage</name>
     <message>
+        <source>Share feed link</source>
+        <translation>Поделиться ссылкой на ленту</translation>
+    </message>
+    <message>
         <source>Download</source>
         <translation type="unfinished"></translation>
     </message>
@@ -448,6 +452,13 @@
     <message>
         <source>Podcast episode download failed: </source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PodcastShareAction</name>
+    <message>
+        <source>Share episode</source>
+        <translation>Поделиться эпизодом</translation>
     </message>
 </context>
 <context>

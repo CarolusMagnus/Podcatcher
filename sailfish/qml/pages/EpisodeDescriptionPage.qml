@@ -29,6 +29,11 @@ Page {
     property string episodeDescriptionText
     property string episodePublished
     property string episodeName
+    property string episodeShareUrl
+
+    PodcastShareAction {
+        id: shareEpisode
+    }
 
     property string style : "<style type='text/css'>
         body{
@@ -64,6 +69,14 @@ Page {
     SilicaFlickable{
         anchors.fill: parent
         contentHeight: mainPageTitle.height + podcastEpisodeRect.height+ episodeDescription.height + sep.height + 4*Theme.paddingMedium
+
+        PullDownMenu {
+            visible: epDescPage.episodeShareUrl.length > 0
+            MenuItem {
+                text: shareEpisode.title
+                onClicked: shareEpisode.share(epDescPage.episodeShareUrl, epDescPage.episodeName)
+            }
+        }
 
         Column {
             id: episodesPageColumn

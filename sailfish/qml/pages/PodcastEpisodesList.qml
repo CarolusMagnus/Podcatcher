@@ -27,6 +27,10 @@ Item {
 
     property int channelId
 
+    PodcastShareAction {
+        id: shareEpisode
+    }
+
     function downloadingStatusText(alreadyDownloadedSize, totalDownloadSize) {
         var downloadedStatus = parseInt(alreadyDownloadedSize) / 1024;  // to kB
         var totalDownloadStatus = parseInt(totalDownloadSize) / 1024;   // to kB
@@ -97,6 +101,7 @@ Item {
                     episodeDescriptionPage.episodeDescriptionText = description;
                     episodeDescriptionPage.episodePublished = published
                     episodeDescriptionPage.episodeName = title
+                    episodeDescriptionPage.episodeShareUrl = model.shareUrl
                     appWindow.pageStack.push(episodeDescriptionPage);
                 }
 
@@ -105,7 +110,15 @@ Item {
                 }
 
                 menu: ContextMenu{
-                    visible: (episodeState == "downloaded" || episodeState == "played" || episodeState == "get" || episodeState == "finished")
+                    id: episodeMenu
+                    property bool showEpisodeActions: episodeState == "downloaded" || episodeState == "played"
+                                                       || episodeState == "get" || episodeState == "finished"
+                    visible: showEpisodeActions || model.shareUrl.length > 0
+                    MenuItem {
+                        text: shareEpisode.title
+                        visible: model.shareUrl.length > 0
+                        onClicked: shareEpisode.share(model.shareUrl, model.title)
+                    }
                     MenuItem {
                         text: qsTr("Delete downloaded podcast")
                         visible: (episodeState == "downloaded" || episodeState == "played" || episodeState == "finished");
@@ -127,7 +140,7 @@ Item {
 
                     MenuItem{
                         text: qsTr("Mark as finished")
-                        visible: !finished
+                        visible: episodeMenu.showEpisodeActions && !finished
                         onClicked: {
                             appWindow.markAsFinished(channelId,index);
                         }
@@ -135,7 +148,7 @@ Item {
 
                     MenuItem{
                         text: qsTr("Mark as unfinished")
-                        visible: finished
+                        visible: episodeMenu.showEpisodeActions && finished
                         onClicked: {
                             appWindow.markAsUnFinished(channelId,index);
                         }

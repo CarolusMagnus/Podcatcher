@@ -32,6 +32,7 @@ PodcastEpisodesModel::PodcastEpisodesModel(PodcastChannel &channel, QObject *par
     m_channel(channel)
 {
     m_roles[DbidRole] = "dbid";
+    m_roles[ShareUrlRole] = "shareUrl";
     m_roles[TitleRole] = "title";
     m_roles[PubRole] = "published";
     m_roles[DescriptionRole] = "description";
@@ -74,6 +75,8 @@ QVariant PodcastEpisodesModel::data(const QModelIndex &index, int role) const
     PodcastEpisode *episode = m_episodes.at(index.row());
 
     switch(role) {
+    case ShareUrlRole:
+        return episode->shareUrl();
     case TitleRole:
         return episode->title();
 
@@ -125,6 +128,38 @@ void PodcastEpisodesModel::addEpisode(PodcastEpisode *episode)
     sortEpisodes();
 }
 
+void PodcastEpisodesModel::fillMissingWebsites(const QList<PodcastEpisode *> &episodes,
+                                               const QDateTime &latest)
+{
+    // Both lists belong to this channel. A repeated media URL cannot identify an episode.
+    QHash<QString, PodcastEpisode *> candidates;
+    for (auto *episode : episodes) {
+        const QString link = episode->downloadLink();
+        if (link.isEmpty())
+            continue;
+        if (episode->pubTime() > latest || candidates.contains(link))
+            candidates.insert(link, nullptr);
+        else
+            candidates.insert(link, episode);
+    }
+
+    QHash<QString, int> storedCounts;
+    for (auto *episode : m_episodes)
+        ++storedCounts[episode->downloadLink()];
+
+    QHash<PodcastEpisode *, QString> updates;
+    for (auto *episode : m_episodes) {
+        if (!episode->websiteUrl().isEmpty())
+            continue;
+        const QString link = episode->downloadLink();
+        auto *candidate = candidates.value(link);
+        if (!candidate || storedCounts.value(link) != 1 || candidate->websiteUrl().isEmpty())
+            continue;
+        updates.insert(episode, candidate->websiteUrl());
+    }
+    m_sqlmanager->fillEpisodeWebsites(updates);
+}
+
 void PodcastEpisodesModel::addEpisodes(const QList<PodcastEpisode *>& episodes)
 {
     if (episodes.isEmpty()) {
@@ -144,6 +179,9 @@ void PodcastEpisodesModel::addEpisodes(const QList<PodcastEpisode *>& episodes)
         modelsLatestEpisode = sortedEpisodes.first()->pubTime();
     }
 
+
+    if (!m_episodes.isEmpty())
+        fillMissingWebsites(episodes, modelsLatestEpisode);
 
     QDateTime dbsLatestEpisode = m_sqlmanager->latestEpisodeTimestampInDB(m_channel.channelDbId());
     PodcastEpisode *episode;

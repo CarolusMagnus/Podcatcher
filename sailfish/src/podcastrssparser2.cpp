@@ -215,6 +215,25 @@ bool PodcastRSSParser2::parseAtomChannel(PodcastChannel *channel, QXmlStreamRead
     return true;
 }
 
+static void readEpisodeLink(QXmlStreamReader &xml, PodcastEpisode *episode)
+{
+    const auto attributes = xml.attributes();
+    if (xml.namespaceUri().isEmpty() && !attributes.hasAttribute("href")) {
+        const QString link = xml.readElementText();
+        if (episode->websiteUrl().isEmpty())
+            episode->setWebsiteUrl(link);
+        return;
+    }
+
+    const QString rel = attributes.value("rel").toString();
+    const QString type = attributes.value("type").toString();
+    if ((rel == "alternate" || rel.isEmpty()) && episode->websiteUrl().isEmpty()
+            && (type.isEmpty() || type == "text/html" || type == "application/xhtml+xml")) {
+        episode->setWebsiteUrl(attributes.value("href").toString());
+    }
+    xml.skipCurrentElement();
+}
+
 QList<PodcastEpisode *> *PodcastRSSParser2::episodesFromRSS(QXmlStreamReader& xml, QObject *episodeParent)
 {
     auto *episodes = new QList<PodcastEpisode *>();
@@ -261,6 +280,9 @@ QList<PodcastEpisode *> *PodcastRSSParser2::episodesFromRSS(QXmlStreamReader& xm
                 else if (xml.name() == "duration" && xml.namespaceUri() == "http://www.itunes.com/dtds/podcast-1.0.dtd")
                     episode->setDuration(xml.readElementText());
 
+                else if (xml.name() == "link") {
+                    readEpisodeLink(xml, episode);
+                }
                 else if(xml.name() == "enclosure"){
                     auto attr = xml.attributes();
                     if (attr.hasAttribute("url"))
@@ -334,6 +356,9 @@ QList<PodcastEpisode *> *PodcastRSSParser2::episodesFromAtom(QXmlStreamReader &x
                 else if (xml.name() == "duration" && xml.namespaceUri() == "http://www.itunes.com/dtds/podcast-1.0.dtd")
                     episode->setDuration(xml.readElementText());
 
+                else if (xml.name() == "link") {
+                    readEpisodeLink(xml, episode);
+                }
                 else if(xml.name() == "enclosure"){
                     auto attr = xml.attributes();
                     if (attr.hasAttribute("url"))

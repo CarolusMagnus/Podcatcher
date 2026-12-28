@@ -40,7 +40,8 @@ public:
         LastTimePlayedRole,
         PublishedTimestamp,
         FinishedRole,
-        NewRole
+        NewRole,
+        ShareUrlRole
     };
 
     PodcastEpisodesModel(PodcastChannel& channel, QObject *parent = nullptr);
@@ -92,6 +93,7 @@ private slots:
     void onSortDescendingChanged(bool sortDescending);
 
 private:
+    void fillMissingWebsites(const QList<PodcastEpisode *> &episodes, const QDateTime &latest);
     PodcastSQLManager      *m_sqlmanager;
     QList<PodcastEpisode *> m_episodes;
     /*int m_channelId;*/

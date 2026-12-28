@@ -19,6 +19,7 @@
 #define PODCASTSQLMANAGER_H
 
 #include <QObject>
+#include <QHash>
 #include <QList>
 #include <QSqlDatabase>
 #include <QMutex>
@@ -44,6 +45,7 @@ public:
                             int channel_id);
     bool removePodcastFromDB(PodcastEpisode *episode);
     bool updateChannelInDB(PodcastChannel *channel);
+    void fillEpisodeWebsites(const QHash<PodcastEpisode *, QString> &updates);
     void updatePodcastInDB(PodcastEpisode *episode);
     QDateTime latestEpisodeTimestampInDB(int channelId);
     void removeChannelFromDB(int channelId);
