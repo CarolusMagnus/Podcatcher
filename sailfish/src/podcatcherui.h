@@ -25,6 +25,7 @@
 #include <MGConfItem>
 
 #include "podcastmanager.h"
+#include "opmlmanager.h"
 #include "podcastchannelsmodel.h"
 #include "mediametadataextractor.h"
 //#include "podcastplaylist.h"
@@ -90,6 +91,7 @@ private slots:
 
 private:
     PodcastManager m_pManager;
+    OpmlManager m_opmlManager;
     MediaMetaDataExtractor m_mMDE;
     PodcastChannelsModel *m_channelsModel;
     PodcastChannelsModel *m_channelArchiveModel;

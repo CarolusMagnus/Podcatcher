@@ -292,6 +292,118 @@
     </message>
 </context>
 <context>
+    <name>OpmlImportDialog</name>
+    <message>
+        <source>Clear selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation type="unfinished">Импортировать</translation>
+    </message>
+    <message>
+        <source>Selected: %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ignored: %1 invalid, %2 duplicates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Already subscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Imported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OpmlImportMenuItem</name>
+    <message>
+        <source>Import OPML</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select OPML file</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OpmlImportProgressDialog</name>
+    <message>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Imported: %1 · Skipped: %2 · Failed: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Completed: %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Imported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Importing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OpmlManager</name>
+    <message>
+        <source>Import in progress.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select a local OPML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invalid OPML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No valid podcast feeds found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot access the Documents folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PodcastEpisode</name>
     <message>
         <source>SD card not available! Make sure SD card is mounted and decrypted!</source>
@@ -410,10 +522,6 @@
 <context>
     <name>PodcastManager</name>
     <message>
-        <source>Already subscribed to &apos;%1&apos;.</source>
-        <translation>Уже подписан на &apos;%1&apos;.</translation>
-    </message>
-    <message>
         <source>No data received.</source>
         <translation>Данные не были получены.</translation>
     </message>
@@ -451,6 +559,18 @@
     </message>
     <message>
         <source>Podcast episode download failed: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Already subscribed or subscription in progress.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Too many redirects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not save subscription.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -603,6 +723,22 @@
     </message>
     <message>
         <source>Automatically play next episode in channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscriptions exported: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export as OPML</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exports all active subscriptions to the Documents folder.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

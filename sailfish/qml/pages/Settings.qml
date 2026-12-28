@@ -16,12 +16,24 @@
  * along with Podcatcher for Sailfish OS.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import QtQuick 2.0
+import QtQuick 2.6
+import QtQml.Models 2.2
 import Sailfish.Silica 1.0
 
 import  org.nemomobile.configuration 1.0
 
 Dialog {
+    id: settings
+    property string exportResult
+    property bool exportFailed: false
+
+    Connections {
+        target: opmlManager
+        onExportFinished: {
+            settings.exportFailed = false
+            settings.exportResult = qsTr("Subscriptions exported: %1").arg(count) + "\n" + filePath
+        }
+    }
 
     property variant downloadNumbers: ['1', '5', '0'];
     property variant keepDays: ['5', '10', '0'];
@@ -196,6 +208,37 @@ Dialog {
             TextSwitch{
                 id: showPopular
                 text: qsTr("Show popular podcasts page")
+            }
+
+            SectionHeader { text: qsTr("Subscriptions") }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("Export as OPML")
+                enabled: subscriptionCount.count > 0 && !opmlManager.importRunning
+                onClicked: {
+                    if (!opmlManager.exportOpml()) {
+                        settings.exportFailed = true
+                        settings.exportResult = opmlManager.errorMessage
+                    }
+                }
+                DelegateModel {
+                    id: subscriptionCount
+                    model: channelsModel
+                    delegate: Item {}
+                }
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                topPadding: Theme.paddingMedium
+                bottomPadding: Theme.paddingLarge
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: settings.exportFailed ? Theme.errorColor : Theme.secondaryColor
+                text: settings.exportResult || qsTr("Exports all active subscriptions to the Documents folder.")
             }
         }
     }

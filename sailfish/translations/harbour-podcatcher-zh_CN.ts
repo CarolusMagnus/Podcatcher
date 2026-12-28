@@ -78,47 +78,47 @@
 <context>
     <name>BrowsePodcasts</name>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="44"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="48"/>
         <source>Import podcasts from gPodder</source>
         <translation>从 gPodder 导入播客</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="52"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="56"/>
         <source>Add URL manually</source>
         <translation>手动添加 URL</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="59"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="63"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="207"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="211"/>
         <source>I am sorry!&lt;BR&gt;&lt;BR&gt;</source>
         <translation>我很抱歉</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="208"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="212"/>
         <source>Cannot get popular podcasts at this time.</source>
         <translation>当前无法获取流行播客</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="84"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="88"/>
         <source>Popular podcasts</source>
         <translation>流行播客</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="250"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="254"/>
         <source>Add new podcast</source>
         <translation>添加新播客</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="251"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="255"/>
         <source>Add</source>
         <translation>添加</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="256"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="260"/>
         <source>Podcast RSS URL</source>
         <translation>播客 RSS URL</translation>
     </message>
@@ -357,6 +357,143 @@
     </message>
 </context>
 <context>
+    <name>OpmlImportDialog</name>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="58"/>
+        <source>Clear selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="63"/>
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="69"/>
+        <source>Import</source>
+        <translation type="unfinished">导入</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="32"/>
+        <source>Selected: %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="43"/>
+        <source>Ignored: %1 invalid, %2 duplicates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="108"/>
+        <source>Already subscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="109"/>
+        <source>Archived</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="110"/>
+        <source>Imported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="111"/>
+        <source>Skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OpmlImportMenuItem</name>
+    <message>
+        <location filename="../qml/pages/OpmlImportMenuItem.qml" line="12"/>
+        <source>Import OPML</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportMenuItem.qml" line="25"/>
+        <source>Select OPML file</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OpmlImportProgressDialog</name>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="50"/>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="51"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="34"/>
+        <source>Imported: %1 · Skipped: %2 · Failed: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="36"/>
+        <source>Completed: %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="91"/>
+        <source>Imported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="92"/>
+        <source>Importing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="93"/>
+        <source>Failed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="94"/>
+        <source>Skipped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="95"/>
+        <source>Pending</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>OpmlManager</name>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="172"/>
+        <source>Import in progress.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="175"/>
+        <source>Select a local OPML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="183"/>
+        <source>Invalid OPML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="213"/>
+        <source>No valid podcast feeds found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="220"/>
+        <source>Cannot access the Documents folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PodcastEpisode</name>
     <message>
         <location filename="../src/podcastepisode.cpp" line="288"/>
@@ -504,57 +641,67 @@
 <context>
     <name>PodcastManager</name>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="141"/>
+        <location filename="../src/podcastmanager.cpp" line="176"/>
         <source>Unable to add subscription from %1 …</source>
         <translation>无法添加来自 %1 的订阅</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="153"/>
-        <source>Already subscribed to &apos;%1&apos;.</source>
-        <translation>已订阅到 %1 </translation>
+        <location filename="../src/podcastmanager.cpp" line="158"/>
+        <source>Already subscribed or subscription in progress.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="356"/>
+        <location filename="../src/podcastmanager.cpp" line="383"/>
+        <source>Too many redirects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/podcastmanager.cpp" line="391"/>
         <source>No data received.</source>
         <translation>无接受到的数据。</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="387"/>
+        <location filename="../src/podcastmanager.cpp" line="397"/>
         <source>Podcast feed is not valid. Cannot add subscription...</source>
         <translation>播客订阅无效，无法添加订阅…</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="567"/>
+        <location filename="../src/podcastmanager.cpp" line="539"/>
         <source>Cannot refresh. Network error.</source>
         <translation>网络错误，无法刷新…</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="593"/>
+        <location filename="../src/podcastmanager.cpp" line="565"/>
         <source>Podcast feed invalid. Cannot download episodes for &apos;%1&apos;.</source>
         <translation>播客订阅无法，无法下载 %1 剧集</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="785"/>
+        <location filename="../src/podcastmanager.cpp" line="691"/>
+        <source>Could not save subscription.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/podcastmanager.cpp" line="760"/>
         <source>Podcast episode download failed: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1198"/>
+        <location filename="../src/podcastmanager.cpp" line="1160"/>
         <source>gPodder.net authentication information required.</source>
         <translation>要求授权 gPodder.net 信息</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1229"/>
+        <location filename="../src/podcastmanager.cpp" line="1191"/>
         <source>gPodder.net credentials not accepted. Try again.</source>
         <translation>无法接受 gPodder.net 凭证，请重试。</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1295"/>
+        <location filename="../src/podcastmanager.cpp" line="1257"/>
         <source>No subscriptions found from gPodder.net</source>
         <translation>没有从 gPodder.net 找到任何订阅</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1299"/>
+        <location filename="../src/podcastmanager.cpp" line="1261"/>
         <source>Getting subscriptions from gPodder.net...</source>
         <translation>正在从 gPodder.net 获取订阅…</translation>
     </message>
@@ -570,32 +717,32 @@
 <context>
     <name>PodcatcherUI</name>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="178"/>
+        <location filename="../src/podcatcherui.cpp" line="186"/>
         <source>Fetching channel information...</source>
         <translation>正在获取频道信息…</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="267"/>
+        <location filename="../src/podcatcherui.cpp" line="275"/>
         <source>Podcast episode not found.  Make sure SD card is mounted and decrypted!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="276"/>
+        <location filename="../src/podcatcherui.cpp" line="284"/>
         <source>Podcast episode not found.</source>
         <translation>没有找到播客剧集。</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="290"/>
+        <location filename="../src/podcatcherui.cpp" line="298"/>
         <source>Mediaplayer program not found!</source>
         <translation>没有找到媒体播放器。</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="306"/>
+        <location filename="../src/podcatcherui.cpp" line="314"/>
         <source>I am sorry! Could not launch audio player for this podcast.</source>
         <translation>非常抱歉!无法为播客打开音频播放器。</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="569"/>
+        <location filename="../src/podcatcherui.cpp" line="577"/>
         <source>Unable to stream podcast.</source>
         <translation>无法加载播客。</translation>
     </message>
@@ -604,58 +751,58 @@
     <name>SearchPodcasts</name>
     <message>
         <location filename="../qml/pages/SearchPodcasts.qml" line="40"/>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="148"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="152"/>
         <source>gPodder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/SearchPodcasts.qml" line="44"/>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="147"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="151"/>
         <source>Apple</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="73"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="77"/>
         <source>Import podcasts from gPodder</source>
         <translation type="unfinished">从 gPodder 导入播客</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="81"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="85"/>
         <source>Add URL manually</source>
         <translation type="unfinished">手动添加 URL</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="104"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="108"/>
         <source>No podcasts found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="122"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="126"/>
         <source>Search podcasts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="127"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="131"/>
         <source>Keyword</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="145"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="149"/>
         <source>Search at</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="309"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="313"/>
         <source>Add new podcast</source>
         <translation type="unfinished">添加新播客</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="310"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="314"/>
         <source>Add</source>
         <translation type="unfinished">添加</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="315"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="319"/>
         <source>Podcast RSS URL</source>
         <translation type="unfinished">播客 RSS URL</translation>
     </message>
@@ -663,87 +810,107 @@
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="101"/>
+        <location filename="../qml/pages/Settings.qml" line="113"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="112"/>
+        <location filename="../qml/pages/Settings.qml" line="124"/>
         <source>Auto-download podcasts</source>
         <translation>自动下载播客</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="113"/>
+        <location filename="../qml/pages/Settings.qml" line="125"/>
         <source>Should Podcatcher automatically download new episodes when the device is connected to the WiFi.</source>
         <translation>当设备连接到 WiFi 时，Podcatcher 会自动下载新剧集。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="119"/>
+        <location filename="../qml/pages/Settings.qml" line="131"/>
         <source>Episodes to auto-download</source>
         <translation>自动下载剧集</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="136"/>
+        <location filename="../qml/pages/Settings.qml" line="148"/>
         <source>Remove old episodes</source>
         <translation>移除旧剧集</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="120"/>
+        <location filename="../qml/pages/Settings.qml" line="132"/>
         <source>The number of podcast episodes that should be automatically downloaded.</source>
         <translation>将会自动下载播客剧集的编号。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="106"/>
+        <location filename="../qml/pages/Settings.qml" line="34"/>
+        <source>Subscriptions exported: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="118"/>
         <source>Sync feeds on startup</source>
         <translation>启动时同步订阅</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="107"/>
+        <location filename="../qml/pages/Settings.qml" line="119"/>
         <source>Download podcast feeds on startup. This may take some time.</source>
         <translation>启动时下载播客订阅。这可能要花点时间。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="137"/>
+        <location filename="../qml/pages/Settings.qml" line="149"/>
         <source>Remove podcast episodes that are older than the number of days specified here. 0 means do not remove any.</source>
         <translation>移除指定天数之前的播客剧集。0表示请勿移除。</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="159"/>
+        <location filename="../qml/pages/Settings.qml" line="171"/>
         <source>Save episodes on SD card</source>
         <translation>保存剧集到 SD 卡</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="164"/>
+        <location filename="../qml/pages/Settings.qml" line="176"/>
         <source>Automatically play next episode in channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="169"/>
+        <location filename="../qml/pages/Settings.qml" line="181"/>
         <source>Use mediaplayer </source>
         <translation>使用媒体播放器</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="170"/>
+        <location filename="../qml/pages/Settings.qml" line="182"/>
         <source>Which external program should be used for playing the downloaded podcasts?</source>
         <translation>选择哪个软件来播放下载的播客?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="174"/>
+        <location filename="../qml/pages/Settings.qml" line="186"/>
         <source>System Default</source>
         <translation>系统默认</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="188"/>
+        <location filename="../qml/pages/Settings.qml" line="200"/>
         <source>Internal Player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="198"/>
+        <location filename="../qml/pages/Settings.qml" line="210"/>
         <source>Show popular podcasts page</source>
         <translation>显示流行的播客页</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="153"/>
+        <location filename="../qml/pages/Settings.qml" line="213"/>
+        <source>Subscriptions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="217"/>
+        <source>Export as OPML</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="241"/>
+        <source>Exports all active subscriptions to the Documents folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="165"/>
         <source>Keep unplayed episodes</source>
         <translation>保留未播放的剧集</translation>
     </message>

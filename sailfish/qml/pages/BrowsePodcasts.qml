@@ -38,6 +38,10 @@ Page {
         anchors.fill: parent
 
         PullDownMenu {
+            OpmlImportMenuItem {
+                hostPage: browsePage
+                returnPage: mainPage
+            }
 
 
             MenuItem {

@@ -154,6 +154,7 @@ SOURCES += src/Podcatcher.cpp \
     src/podcastepisodesmodel.cpp \
     src/podcastepisodesmodelfactory.cpp \
     src/channelthumbnailprovider.cpp \
+    src/opmlmanager.cpp \
     src/podcastmanager.cpp \
     #src/podcastplaylist.cpp \
     src/podcastrssparser.cpp \
@@ -199,6 +200,10 @@ DISTFILES += \
     qml/pages/SearchPodcasts.qml \
     qml/pages/ImportFromGPodder.qml \
     qml/pages/About.qml \
+    qml/pages/OpmlImportMenuItem.qml \
+    qml/pages/OpmlPodcastCover.qml \
+    qml/pages/OpmlImportDialog.qml \
+    qml/pages/OpmlImportProgressDialog.qml \
     qml/pages/Settings.qml \
     qml/pages/ArchivePage.qml \
     qml/pages/URLEditDialog.qml \
@@ -351,6 +356,7 @@ HEADERS += \
     src/podcastepisodesmodelfactory.h \
     src/podcastglobals.h \
     src/channelthumbnailprovider.h \
+    src/opmlmanager.h \
     src/podcastmanager.h \
     #src/podcastplaylist.h \
     src/podcastrssparser.h \

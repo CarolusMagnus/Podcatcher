@@ -28,12 +28,20 @@
 #include "podcastepisodesmodelfactory.h"
 #include "podcastglobals.h"
 
-PodcatcherUI::PodcatcherUI(): m_playingEpisode(nullptr)
+PodcatcherUI::PodcatcherUI(): m_opmlManager(&m_pManager), m_playingEpisode(nullptr)
 {
+    qmlRegisterUncreatableType<OpmlManager>("harbour.podcatcher", 1, 0, "OpmlManager",
+                                           "Use the shared opmlManager instance");
     view = SailfishApp::createView();
     m_channelsModel = m_pManager.podcastChannelsModel();
     m_channelArchiveModel = m_pManager.podcastChannelArchiveModel();
     view->rootContext()->setContextProperty("channelsModel", m_channelsModel);
+    view->rootContext()->setContextProperty("opmlManager", &m_opmlManager);
+    auto *importRows = new QSortFilterProxyModel(&m_opmlManager);
+    importRows->setSourceModel(&m_opmlManager);
+    importRows->setFilterRole(OpmlManager::IncludedRole);
+    importRows->setFilterFixedString("true");
+    view->rootContext()->setContextProperty("opmlImportRows", importRows);
     view->rootContext()->setContextProperty("channelArchiveModel", m_channelArchiveModel);
 
     view->rootContext()->setContextProperty("mediaMetaDataExtractor", &m_mMDE);

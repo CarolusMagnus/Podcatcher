@@ -85,6 +85,9 @@ public:
 signals:
     void podcastChannelReady(PodcastChannel *podcast);
     void podcastChannelSaved();
+    // Original URL, even after redirects. A skipped duplicate has success=false and no error.
+    void subscriptionFinished(const QUrl &url, bool success, const QString &errorMessage,
+                              const QUrl &localLogo = QUrl());
 
     void podcastEpisodeDownloadReady();
 
@@ -134,7 +137,15 @@ private slots:
 
 private:
    //void executeNextDownload();
-   QNetworkReply * downloadChannelLogo(const QString &logoUrl);
+   struct Subscription {
+       QUrl originalUrl;
+       bool fromGPodder;
+       int redirects;
+   };
+   void startSubscription(const QUrl &url, const QString &logo, bool fromGPodder);
+   void requestSubscriptionData(PodcastChannel *channel, const QUrl &url, bool logo);
+   void failSubscription(PodcastChannel *channel, const QString &error);
+   void skipSubscription(PodcastChannel *channel);
    void insertChannelForNetworkReply(QNetworkReply *reply, PodcastChannel *channel);
    void insertChannelForFutureWatcher(QFutureWatcher<QList<PodcastEpisode*>* > *watcher, PodcastChannel *channel);
    PodcastChannel * channelForNetworkReply(QNetworkReply *reply);
@@ -159,14 +170,13 @@ private:
 
 
    PodcastEpisodesModelFactory *m_episodeModelFactory;
-   QMap<QString, PodcastChannel *> channelRequestMap;
+   QMap<PodcastChannel *, Subscription> m_subscriptions;
 
    QAtomicInt m_refreshing;
    QList<PodcastChannel *> m_channelRefreshQueue;
    QList<PodcastEpisode *> m_episodeDownloadQueue;
    QList<PodcastEpisode *> m_currentEpisodeDownloads;
    //bool m_isDownloading;
-   QMap<QString, QString> m_logoCache;
 
    MGConfItem *m_autoDlConf;
    MGConfItem *m_autoSyncConf;

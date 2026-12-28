@@ -78,47 +78,47 @@
 <context>
     <name>BrowsePodcasts</name>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="44"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="48"/>
         <source>Import podcasts from gPodder</source>
         <translation>Podcasts von gPodder importieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="52"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="56"/>
         <source>Add URL manually</source>
         <translation>URL manuell hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="59"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="63"/>
         <source>Search</source>
         <translation>Suchen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="207"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="211"/>
         <source>I am sorry!&lt;BR&gt;&lt;BR&gt;</source>
         <translation>Es tut mir Leid!&lt;BR&gt;&lt;BR&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="208"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="212"/>
         <source>Cannot get popular podcasts at this time.</source>
         <translation>Die populären Podcasts können zur Zeit nicht abgerufen werden.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="84"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="88"/>
         <source>Popular podcasts</source>
         <translation>Populäre Podcasts</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="250"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="254"/>
         <source>Add new podcast</source>
         <translation>Neuen Podcast hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="251"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="255"/>
         <source>Add</source>
         <translation>Hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BrowsePodcasts.qml" line="256"/>
+        <location filename="../qml/pages/BrowsePodcasts.qml" line="260"/>
         <source>Podcast RSS URL</source>
         <translation>Podcast RSS URL</translation>
     </message>
@@ -357,6 +357,143 @@
     </message>
 </context>
 <context>
+    <name>OpmlImportDialog</name>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="58"/>
+        <source>Clear selection</source>
+        <translation>Auswahl aufheben</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="63"/>
+        <source>Select all</source>
+        <translation>Alle auswählen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="69"/>
+        <source>Import</source>
+        <translation>Importieren</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="32"/>
+        <source>Selected: %1 of %2</source>
+        <translation>%1 von %2 ausgewählt</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="43"/>
+        <source>Ignored: %1 invalid, %2 duplicates</source>
+        <translation>Ignoriert: %1 ungültig, %2 doppelt</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="108"/>
+        <source>Already subscribed</source>
+        <translation>Bereits abonniert</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="109"/>
+        <source>Archived</source>
+        <translation>Im Archiv</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="110"/>
+        <source>Imported</source>
+        <translation>Importiert</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportDialog.qml" line="111"/>
+        <source>Skipped</source>
+        <translation>Übersprungen</translation>
+    </message>
+</context>
+<context>
+    <name>OpmlImportMenuItem</name>
+    <message>
+        <location filename="../qml/pages/OpmlImportMenuItem.qml" line="12"/>
+        <source>Import OPML</source>
+        <translation>OPML importieren</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportMenuItem.qml" line="25"/>
+        <source>Select OPML file</source>
+        <translation>OPML-Datei auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>OpmlImportProgressDialog</name>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="50"/>
+        <source>Done</source>
+        <translation>Fertig</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="51"/>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="34"/>
+        <source>Imported: %1 · Skipped: %2 · Failed: %3</source>
+        <translation>%1 importiert · %2 übersprungen · %3 fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="36"/>
+        <source>Completed: %1 of %2</source>
+        <translation>%1 von %2 abgeschlossen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="91"/>
+        <source>Imported</source>
+        <translation>Importiert</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="92"/>
+        <source>Importing…</source>
+        <translation>Wird importiert …</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="93"/>
+        <source>Failed: %1</source>
+        <translation>Fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="94"/>
+        <source>Skipped</source>
+        <translation>Übersprungen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/OpmlImportProgressDialog.qml" line="95"/>
+        <source>Pending</source>
+        <translation>Ausstehend</translation>
+    </message>
+</context>
+<context>
+    <name>OpmlManager</name>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="172"/>
+        <source>Import in progress.</source>
+        <translation>Ein Import läuft bereits.</translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="175"/>
+        <source>Select a local OPML file.</source>
+        <translation>Bitte eine lokale OPML-Datei auswählen.</translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="183"/>
+        <source>Invalid OPML file.</source>
+        <translation>Ungültige OPML-Datei.</translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="213"/>
+        <source>No valid podcast feeds found.</source>
+        <translation>Keine gültigen Podcast-Feeds gefunden.</translation>
+    </message>
+    <message>
+        <location filename="../src/opmlmanager.cpp" line="220"/>
+        <source>Cannot access the Documents folder.</source>
+        <translation>Zugriff auf den Dokumentenordner fehlgeschlagen.</translation>
+    </message>
+</context>
+<context>
     <name>PodcastEpisode</name>
     <message>
         <location filename="../src/podcastepisode.cpp" line="288"/>
@@ -504,59 +641,69 @@
 <context>
     <name>PodcastManager</name>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="141"/>
+        <location filename="../src/podcastmanager.cpp" line="176"/>
         <source>Unable to add subscription from %1 …</source>
         <translation>Kann %1 nicht abonnieren…</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="153"/>
-        <source>Already subscribed to &apos;%1&apos;.</source>
-        <translation>&apos;%1&apos; ist schon abonniert.</translation>
-    </message>
-    <message>
-        <location filename="../src/podcastmanager.cpp" line="356"/>
+        <location filename="../src/podcastmanager.cpp" line="391"/>
         <source>No data received.</source>
         <translation>Keine Daten empfangen.</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="387"/>
+        <location filename="../src/podcastmanager.cpp" line="397"/>
         <source>Podcast feed is not valid. Cannot add subscription...</source>
         <translation>Ungültiger Podcastfeed: kann nicht abonniert werden.</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="567"/>
+        <location filename="../src/podcastmanager.cpp" line="539"/>
         <source>Cannot refresh. Network error.</source>
         <translation>Kann nicht aktualisieren. Netzwerkfehler.</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="593"/>
+        <location filename="../src/podcastmanager.cpp" line="565"/>
         <source>Podcast feed invalid. Cannot download episodes for &apos;%1&apos;.</source>
         <translation>Podcastfeed ungültig. Kann keine Folgen von &apos;%1&apos; herunterladen.</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="785"/>
+        <location filename="../src/podcastmanager.cpp" line="760"/>
         <source>Podcast episode download failed: </source>
         <translation>Episodendownload fehlgeschlagen: </translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1198"/>
+        <location filename="../src/podcastmanager.cpp" line="1160"/>
         <source>gPodder.net authentication information required.</source>
         <translation>gPodder.net-Zugangsdaten benötigt.</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1229"/>
+        <location filename="../src/podcastmanager.cpp" line="1191"/>
         <source>gPodder.net credentials not accepted. Try again.</source>
         <translation>gPodder.net-Zugansdaten nicht akzeptiert. Bitte erneut versuchen.</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1295"/>
+        <location filename="../src/podcastmanager.cpp" line="1257"/>
         <source>No subscriptions found from gPodder.net</source>
         <translation>Keine Abonnements bei gPodder.net gefunden.</translation>
     </message>
     <message>
-        <location filename="../src/podcastmanager.cpp" line="1299"/>
+        <location filename="../src/podcastmanager.cpp" line="1261"/>
         <source>Getting subscriptions from gPodder.net...</source>
         <translation>Lade Abonnements von gPodder.net …</translation>
+    </message>
+    <message>
+        <location filename="../src/podcastmanager.cpp" line="158"/>
+        <source>Already subscribed or subscription in progress.</source>
+        <translation>Bereits abonniert oder Abo-Vorgang läuft.</translation>
+    </message>
+    <message>
+        <location filename="../src/podcastmanager.cpp" line="383"/>
+        <source>Too many redirects.</source>
+        <translation>Zu viele Weiterleitungen.</translation>
+    </message>
+    <message>
+        <location filename="../src/podcastmanager.cpp" line="691"/>
+        <source>Could not save subscription.</source>
+        <translation>Abonnement konnte nicht gespeichert werden.</translation>
     </message>
 </context>
 <context>
@@ -570,32 +717,32 @@
 <context>
     <name>PodcatcherUI</name>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="178"/>
+        <location filename="../src/podcatcherui.cpp" line="186"/>
         <source>Fetching channel information...</source>
         <translation>Lade Kanalinformationen …</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="267"/>
+        <location filename="../src/podcatcherui.cpp" line="275"/>
         <source>Podcast episode not found.  Make sure SD card is mounted and decrypted!</source>
         <translation>Episode nicht gefunden! Stelle sicher, dass die SD-Karte eingehängt und entschlüsselt ist!</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="276"/>
+        <location filename="../src/podcatcherui.cpp" line="284"/>
         <source>Podcast episode not found.</source>
         <translation>Podcastfolge nicht gefunden.</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="290"/>
+        <location filename="../src/podcatcherui.cpp" line="298"/>
         <source>Mediaplayer program not found!</source>
         <translation>Mediaplayer-App nicht gefunden!</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="306"/>
+        <location filename="../src/podcatcherui.cpp" line="314"/>
         <source>I am sorry! Could not launch audio player for this podcast.</source>
         <translation>Es tut mir leid. Der Audioplayer konnte nicht gestartet werden.</translation>
     </message>
     <message>
-        <location filename="../src/podcatcherui.cpp" line="569"/>
+        <location filename="../src/podcatcherui.cpp" line="577"/>
         <source>Unable to stream podcast.</source>
         <translation>Podcast konnte nicht gestreamt werden.</translation>
     </message>
@@ -604,58 +751,58 @@
     <name>SearchPodcasts</name>
     <message>
         <location filename="../qml/pages/SearchPodcasts.qml" line="40"/>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="148"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="152"/>
         <source>gPodder</source>
         <translation>gPodder</translation>
     </message>
     <message>
         <location filename="../qml/pages/SearchPodcasts.qml" line="44"/>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="147"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="151"/>
         <source>Apple</source>
         <translation>Apple</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="73"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="77"/>
         <source>Import podcasts from gPodder</source>
         <translation>Podcasts von gPodder importieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="81"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="85"/>
         <source>Add URL manually</source>
         <translation>URL manuell hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="104"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="108"/>
         <source>No podcasts found.</source>
         <translation>Keine Podcasts gefunden.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="122"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="126"/>
         <source>Search podcasts</source>
         <translation>Podcastsuche</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="127"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="131"/>
         <source>Keyword</source>
         <translation>Stichwort</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="145"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="149"/>
         <source>Search at</source>
         <translation>Suche bei</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="309"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="313"/>
         <source>Add new podcast</source>
         <translation>Neuen Podcast hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="310"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="314"/>
         <source>Add</source>
         <translation>Hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SearchPodcasts.qml" line="315"/>
+        <location filename="../qml/pages/SearchPodcasts.qml" line="319"/>
         <source>Podcast RSS URL</source>
         <translation>Podcast-RSS-URL</translation>
     </message>
@@ -663,89 +810,109 @@
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="101"/>
+        <location filename="../qml/pages/Settings.qml" line="113"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="112"/>
+        <location filename="../qml/pages/Settings.qml" line="124"/>
         <source>Auto-download podcasts</source>
         <translation>Auto-Download der Podcasts</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="113"/>
+        <location filename="../qml/pages/Settings.qml" line="125"/>
         <source>Should Podcatcher automatically download new episodes when the device is connected to the WiFi.</source>
         <translation>Soll Podcatcher automatisch neue Folgen herunterladen, wenn das Gerät mit einem WLAN berbunden ist.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="119"/>
+        <location filename="../qml/pages/Settings.qml" line="131"/>
         <source>Episodes to auto-download</source>
         <translation>Folgen automatisch herunterladen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="136"/>
+        <location filename="../qml/pages/Settings.qml" line="148"/>
         <source>Remove old episodes</source>
         <translation>Alte Folgen löschen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="120"/>
+        <location filename="../qml/pages/Settings.qml" line="132"/>
         <source>The number of podcast episodes that should be automatically downloaded.</source>
         <translation>Anzahl der automatisch herunterzuladenden Podcasts</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="106"/>
+        <location filename="../qml/pages/Settings.qml" line="118"/>
         <source>Sync feeds on startup</source>
         <translation>Feeds bei Start laden</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="107"/>
+        <location filename="../qml/pages/Settings.qml" line="119"/>
         <source>Download podcast feeds on startup. This may take some time.</source>
         <translation>Feeds beim Start herunterladen. Das kann eine Weile dauern.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="137"/>
+        <location filename="../qml/pages/Settings.qml" line="149"/>
         <source>Remove podcast episodes that are older than the number of days specified here. 0 means do not remove any.</source>
         <translation>Entferne heruntergeladene Folgen älter als die angegebene Anzahl an Tagen. 0 bedeutet keine zu entfernen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="159"/>
+        <location filename="../qml/pages/Settings.qml" line="171"/>
         <source>Save episodes on SD card</source>
         <translation>Folgen auf SD-Karte speichern</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="164"/>
+        <location filename="../qml/pages/Settings.qml" line="176"/>
         <source>Automatically play next episode in channel</source>
         <translation>Automatisch nächste Episode eines Podcasts abspielen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="169"/>
+        <location filename="../qml/pages/Settings.qml" line="181"/>
         <source>Use mediaplayer </source>
         <translation>Verwendeter Mediaplayer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="170"/>
+        <location filename="../qml/pages/Settings.qml" line="182"/>
         <source>Which external program should be used for playing the downloaded podcasts?</source>
         <translation>Welcher Mediaplayer soll zum Abspielen der heruntergeladenen Downloads verwendet werden?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="174"/>
+        <location filename="../qml/pages/Settings.qml" line="186"/>
         <source>System Default</source>
         <translation>Systemstandard</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="188"/>
+        <location filename="../qml/pages/Settings.qml" line="200"/>
         <source>Internal Player</source>
         <translation>Eingebauter Player</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="198"/>
+        <location filename="../qml/pages/Settings.qml" line="210"/>
         <source>Show popular podcasts page</source>
         <translation>Beliebte Podcasts anzeigen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/Settings.qml" line="153"/>
+        <location filename="../qml/pages/Settings.qml" line="165"/>
         <source>Keep unplayed episodes</source>
         <translation>Behalte ungespiele Folgen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="34"/>
+        <source>Subscriptions exported: %1</source>
+        <translation>Exportierte Abonnements: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="213"/>
+        <source>Subscriptions</source>
+        <translation>Abonnements</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="217"/>
+        <source>Export as OPML</source>
+        <translation>Als OPML exportieren</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/Settings.qml" line="241"/>
+        <source>Exports all active subscriptions to the Documents folder.</source>
+        <translation>Exportiert alle aktiven Abonnements in den Dokumentenordner.</translation>
     </message>
 </context>
 <context>

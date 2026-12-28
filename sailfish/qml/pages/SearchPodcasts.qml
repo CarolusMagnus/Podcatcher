@@ -67,6 +67,10 @@ Page {
 
 
         PullDownMenu {
+            OpmlImportMenuItem {
+                hostPage: browsePage
+                returnPage: mainPage
+            }
 
 
             MenuItem {

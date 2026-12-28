@@ -13,7 +13,7 @@ Name[de]=Podcatcher
 
 
 [X-Sailjail]
-Permissions=Internet;Music;RemovableMedia;Audio
+Permissions=Internet;Music;RemovableMedia;Audio;Documents
 OrganizationName=de.carmesinus
 ApplicationName=Podcatcher
 

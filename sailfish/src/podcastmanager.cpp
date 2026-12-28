@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with Podcatcher for Sailfish OS.  If not, see <http://www.gnu.org/licenses/>.
  */
+#include <QTimer>
 #include <QNetworkRequest>
 #include <QNetworkReply>
 #include <QNetworkConfiguration>
@@ -129,43 +130,80 @@ PodcastChannelsModel * PodcastManager::podcastChannelArchiveModel() const
 
 void PodcastManager::requestPodcastChannel(const QUrl &rssUrl, const QMap<QString, QString> &logoCache)
 {
-    qDebug() << "Requesting Podcast channel" << rssUrl;
-    qDebug() << "Current Thread" << QThread::currentThread();
-    qDebug() << "PodcastManager thread" << this->thread();
+    startSubscription(rssUrl, logoCache.value(rssUrl.toString()), false);
+}
 
-    m_logoCache = logoCache;
+static constexpr int maxSubscriptionRedirects = 10;
 
-    if (!rssUrl.isValid()) {
-        qWarning() << "Provided podcast channel URL is not valid.";
-        QString faultyUrlSnippet = rssUrl.toString().left(10);
-        emit showInfoBanner(tr("Unable to add subscription from %1 …").arg(faultyUrlSnippet));
-        return;
-    }
+static bool isWebUrl(const QUrl &url)
+{
+    return url.isValid() && !url.host().isEmpty()
+            && (url.scheme() == "https" || url.scheme() == "http");
+}
 
+void PodcastManager::startSubscription(const QUrl &url, const QString &logo, bool fromGPodder)
+{
     auto *channel = new PodcastChannel(this);
-    channel->setUrl(rssUrl.toString());
+    channel->setUrl(url.toString());
+    channel->setLogoUrl(logo);
+    m_subscriptions.insert(channel, Subscription{url, fromGPodder, 0});
+    requestSubscriptionData(channel, url, false);
+}
 
-    if (m_channelsModel->channelAlreadyExists(channel)) {
+void PodcastManager::skipSubscription(PodcastChannel *channel)
+{
+    const Subscription subscription = m_subscriptions.take(channel);
+    channel->deleteLater();
+    if (!subscription.fromGPodder)
+        emit showInfoBanner(tr("Already subscribed or subscription in progress."));
+    emit subscriptionFinished(subscription.originalUrl, false, QString());
+}
 
-        //TODO: Check archive
+void PodcastManager::failSubscription(PodcastChannel *channel, const QString &error)
+{
+    const QUrl url = m_subscriptions.take(channel).originalUrl;
+    channel->deleteLater();
+    emit showInfoBanner(error);
+    emit subscriptionFinished(url, false, error);
+}
 
-        qDebug() << "Channel is already in DB. Not doing anything.";
-        emit showInfoBanner(tr("Already subscribed to '%1'.").arg(channel->title()));
-        delete channel;
+void PodcastManager::requestSubscriptionData(PodcastChannel *channel, const QUrl &url, bool logo)
+{
+    if (!isWebUrl(url)) {
+        if (logo)
+            emit podcastChannelReady(channel);
+        else
+            failSubscription(channel, tr("Unable to add subscription from %1 …").arg(url.toString().left(10)));
         return;
     }
 
-    channelRequestMap.insert(rssUrl.toString(), channel);
+    if (!logo) {
+        channel->setUrl(url.toString());
+        if (m_channelsModel->channelAlreadyExists(channel)) {
+            skipSubscription(channel);
+            return;
+        }
+        for (auto it = m_subscriptions.cbegin(); it != m_subscriptions.cend(); ++it) {
+            if (it.key() != channel && (it->originalUrl == url || it.key()->url() == channel->url())) {
+                skipSubscription(channel);
+                return;
+            }
+        }
+    }
 
-    QNetworkRequest request;
+    QNetworkRequest request(url);
     request.setRawHeader("User-Agent", "Podcatcher Sailfish Podcast client");
     request.setRawHeader("Connection", "close");
-    request.setUrl(rssUrl);
-
     QNetworkReply *reply = m_networkManager->get(request);
-
-    connect(reply, SIGNAL(finished()),
-            this, SLOT(onPodcastChannelCompleted()));
+    insertChannelForNetworkReply(reply, channel);
+    connect(reply, &QNetworkReply::finished, this, logo
+            ? &PodcastManager::onPodcastChannelLogoCompleted
+            : &PodcastManager::onPodcastChannelCompleted);
+    // A stalled cover must not block saving a valid feed.
+    QTimer::singleShot(logo ? 15000 : 60000, reply, [reply]() {
+        if (reply->isRunning())
+            reply->abort();
+    });
 }
 
 void PodcastManager::refreshAllChannels()
@@ -328,140 +366,74 @@ void PodcastManager::cancelDownloadPodcast(PodcastEpisode *episode)
 
 void PodcastManager::onPodcastChannelCompleted()
 {
-    qDebug() << "Podcast network request completed.";
-    qDebug() << "Current Thread" << QThread::currentThread();
-    qDebug() << "PodcastManager thread" << this->thread();
-
     auto *reply = qobject_cast<QNetworkReply *>(sender());
-    QString redirectedUrl = PodcastManager::redirectedRequest(reply);
-    if (!redirectedUrl.isEmpty()) {
-        requestPodcastChannel(QUrl(redirectedUrl));
-        reply->deleteLater();
+    PodcastChannel *channel = channelForNetworkReply(reply);
+    reply->deleteLater();
+    if (!channel)
+        return;
+
+    if (reply->error() != QNetworkReply::NoError) {
+        failSubscription(channel, reply->errorString());
         return;
     }
 
-    if (reply->error() != QNetworkReply::NoError){
-        emit showInfoBanner(reply->errorString());
-        qDebug() << "An error occured: " << reply->errorString();
-        reply->deleteLater();
+    const QString target = redirectedRequest(reply);
+    if (!target.isEmpty()) {
+        if (++m_subscriptions[channel].redirects > maxSubscriptionRedirects)
+            failSubscription(channel, tr("Too many redirects."));
+        else
+            requestSubscriptionData(channel, QUrl(target), false);
         return;
     }
 
-    QByteArray data = reply->readAll();
-    reply->close();
-
-    if (data.size() < 1) {
-        qDebug() << "No data in the network reply. Aborting";
-        //emit showInfoBanner(tr("Unable to add subscription from that location"));
-        emit showInfoBanner(tr("No data received."));
-        reply->deleteLater();
+    const QByteArray data = reply->readAll();
+    if (data.isEmpty()) {
+        failSubscription(channel, tr("No data received."));
         return;
-    }
-
-    PodcastChannel *channel = channelRequestMap.value(reply->url().toString());
-
-    QString readyLogoUrl = m_logoCache.value(reply->url().toString());
-    if (!readyLogoUrl.isEmpty()) {
-        qDebug() << "Got logo from subscription information. Setting it." << readyLogoUrl;
-        channel->setLogoUrl(readyLogoUrl);
-        m_logoCache.remove(reply->url().toString());
     }
 
     channel->setXml(data);
-    channelRequestMap.remove(reply->url().toString());
-
-    reply->deleteLater();
-
-
-    /*    if (PodcastRSSParser::isValidPodcastFeed(data) == false) {
-        qDebug() << "Podcast feed is not valid! Not adding data to DB...";
-        emit showInfoBanner("Podcast feed is not valid. Cannot add subscription...");
-        return;
-    }
-*/
-
-    bool rssOk;
-    rssOk = PodcastRSSParser2::populateChannelFromChannelXML(channel,
-                                                             channel->xml());
-    if (!rssOk) {
-        emit showInfoBanner(tr("Podcast feed is not valid. Cannot add subscription..."));
+    if (!PodcastRSSParser2::populateChannelFromChannelXML(channel, data)) {
+        failSubscription(channel, tr("Podcast feed is not valid. Cannot add subscription..."));
         return;
     }
 
-    // Cache the channel logo locally on file system.
-    if (!channel->logoUrl().isEmpty()) {
-        QNetworkReply *logoReply = downloadChannelLogo(channel->logoUrl());
-        // Use a local map to map data matching this network request to the reply
-        // we get.
-        insertChannelForNetworkReply(logoReply, channel);
-    } else {
+    if (channel->logoUrl().isEmpty()) {
         emit podcastChannelReady(channel);
+        return;
     }
+
+    m_subscriptions[channel].redirects = 0;
+    requestSubscriptionData(channel, reply->url().resolved(QUrl(channel->logoUrl())), true);
 }
 
-void PodcastManager::onPodcastChannelLogoCompleted() {
-
-    qDebug() << "Podcast channel logo network request completed";
-
+void PodcastManager::onPodcastChannelLogoCompleted()
+{
     auto *reply = qobject_cast<QNetworkReply *>(sender());
-    if (reply == nullptr) {
-        qWarning() << "Network reply is 0. Aborting.";
-        //reply->deleteLater();
-        return;
-    }
-
-    QString redirectedUrl = redirectedRequest(reply);
-    if (!redirectedUrl.isEmpty()) {
-        PodcastChannel *channel = channelForNetworkReply(reply);
-
-        QNetworkReply *logoReply = downloadChannelLogo(redirectedUrl);
-        reply->deleteLater();
-
-        insertChannelForNetworkReply(logoReply, channel);
-
-        return;
-    }
-
-    if (reply->bytesAvailable() < 1) {
-        qWarning() << "Got no data from the network request when downloading the logo";
-        emit showInfoBanner(reply->errorString());
-        qDebug() << reply->errorString();
-        reply->deleteLater();
-        return;
-    }
-
     PodcastChannel *channel = channelForNetworkReply(reply);
     reply->deleteLater();
-    QString channelTitle = channel->title();
+    if (!channel)
+        return;
 
-    // Use a MD5 hash of the channel name as the logo name that is stored locally.
-    QCryptographicHash hash(QCryptographicHash::Md5);
-    hash.addData(channelTitle.toLatin1());
-    QString localFilename = hash.result().toHex();
-    qDebug() << "Hash for title " << channelTitle << "=>" << localFilename <<". Using it for cached logo image.";
+    if (reply->error() == QNetworkReply::NoError) {
+        const QString target = redirectedRequest(reply);
+        if (!target.isEmpty() && ++m_subscriptions[channel].redirects <= maxSubscriptionRedirects) {
+            requestSubscriptionData(channel, QUrl(target), true);
+            return;
+        }
 
-    // Construct the local QImage from the network data.
-    QByteArray imageData = reply->readAll();
-    QImage channelLogo = QImage::fromData(imageData);
-
-    reply->close();
-
-    QString  PODCATCHER_PATH = QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
-    //QString filename = PODCATCHER_PATH + localFilename + ".jpg";
-    QString filename = PODCATCHER_PATH + "/" + localFilename + ".png";
-    qDebug() << "Saving channel logo locally to: " << filename;
-
-    if (channelLogo.isNull()) {
-        qWarning() << "Image is NULL";
+        if (target.isEmpty()) {
+            const QImage image = QImage::fromData(reply->readAll());
+            const QByteArray name = QCryptographicHash::hash(channel->title().toLatin1(),
+                                                             QCryptographicHash::Md5).toHex();
+            const QDir directory(QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation));
+            const QString filename = directory.filePath(QString::fromLatin1(name) + ".png");
+            if (!image.isNull() && image.save(filename)) {
+                ChannelThumbnailProvider::removeThumbnails(filename);
+                channel->setLogo(QUrl::fromLocalFile(filename).toString());
+            }
+        }
     }
-
-    if (!channelLogo.save(filename)) {
-        qWarning() << "Could not save image: " << filename;
-    } else {
-        ChannelThumbnailProvider::removeThumbnails(filename);
-    }
-
-    channel->setLogo(QUrl::fromLocalFile(filename).toString());
 
     emit podcastChannelReady(channel);
 }
@@ -715,12 +687,15 @@ void PodcastManager::savePodcastChannel(PodcastChannel *channel)
     channel->setAutoDownloadOn(false);
 
     qDebug() << "Adding channel to DB:" << channel->title();
-    m_channelsModel->addChannel(channel);
+    if (!m_channelsModel->addChannel(channel)) {
+        failSubscription(channel, tr("Could not save subscription."));
+        return;
+    }
 
-    qDebug() << "Podcast channel saved to DB. Refreshing episodes...";
+    const QUrl originalUrl = m_subscriptions.take(channel).originalUrl;
     refreshPodcastChannelEpisodes(channel);
-
     emit podcastChannelSaved();
+    emit subscriptionFinished(originalUrl, true, QString(), QUrl(channel->logo()));
 }
 
 void PodcastManager::onPodcastEpisodeDownloaded(PodcastEpisode *episode)
@@ -867,19 +842,6 @@ QString PodcastManager::redirectedRequest(QNetworkReply *reply)
     }
 
     return QString();
-}
-
-QNetworkReply * PodcastManager::downloadChannelLogo(const QString& logoUrl)
-{
-    QNetworkRequest r;
-    r.setUrl(QUrl(logoUrl));
-
-    QNetworkReply *logoReply = m_networkManager->get(r);
-
-    connect(logoReply, SIGNAL(finished()),
-            this, SLOT(onPodcastChannelLogoCompleted()));
-
-    return logoReply;
 }
 
 void PodcastManager::insertChannelForNetworkReply(QNetworkReply *reply, PodcastChannel *channel)
@@ -1306,39 +1268,5 @@ void PodcastManager::onGPodderRequestFinished()
 
 void PodcastManager::requestPodcastChannelFromGPodder(const QUrl &rssUrl)
 {
-    qDebug() << "Requesting Podcast channel" << rssUrl;
-
-    if (!rssUrl.isValid()) {
-        qWarning() << "Provided podcast channel URL is not valid.";
-        return;
-    }
-
-    auto *channel = new PodcastChannel(this);
-    channel->setUrl(rssUrl.toString());
-
-    if (m_channelsModel->channelAlreadyExists(channel)) {
-        qDebug() << "Channel is already in DB. Not doing anything.";
-        delete channel;
-        return;
-    }
-
-    if (channelRequestMap.contains(rssUrl.toString())) {
-        qDebug() << "Duplicate URL from gPodder.net. Not requesting the same podcast again.";
-        return;
-    }
-
-    channelRequestMap.insert(rssUrl.toString(), channel);
-
-    QNetworkRequest request;
-    request.setUrl(rssUrl);
-
-    QNetworkReply *reply = m_networkManager->get(request);
-
-    connect(reply, SIGNAL(finished()),
-            this, SLOT(onPodcastChannelCompleted()));
-
-    // m_networkManager->get(request);
+    startSubscription(rssUrl, QString(), true);
 }
-
-
-
